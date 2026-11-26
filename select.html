@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>대학생 미래 시뮬레이터 - 활동 선택</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #1e293b;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      color: #64748b;
+    }
+
+    /* 카드 스타일 */
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      border: 2px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .card.active {
+      border-color: #4f46e5;
+      background-color: #fafaff;
+    }
+
+    /* 카드 상단 (제목 + 토글 스위치) */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 토글 스위치 디자인 */
+    .toggle-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #cbd5e1;
+      transition: 0.3s;
+      border-radius: 34px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: 0.3s;
+      border-radius: 50%;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    input:checked + .slider {
+      background-color: #4f46e5;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(22px);
+    }
+
+    /* 펼쳐지는 입력 영역 (아코디언 애니메이션) */
+    .card-detail {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.3s ease, padding-top 0.3s ease;
+    }
+
+    .card.active .card-detail {
+      max-height: 250px;
+      opacity: 1;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .card-detail label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .input-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background-color: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: #4f46e5;
+    }
+
+    .input-group input {
+      width: 110px;
+    }
+
+    .notice {
+      font-size: 0.88rem;
+      color: #b45309;
+      background-color: #fef3c7;
+      padding: 10px 12px;
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      margin-top: 12px;
+      background-color: #4f46e5;
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .submit-btn:hover {
+      background-color: #4338ca;
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>🎓 대학생 미래 시뮬레이터</h1>
+      <p>토글을 켜서 도전하고 싶은 대학 활동을 설정해 보세요!</p>
+    </header>
+
+    <form id="simulatorForm">
+      <!-- 1. 아르바이트 -->
+      <div class="card">
+        <div class="card-header" onclick="toggleCard('chk-parttime')">
+          <span class="card-title">💰 아르바이트</span>
+          <label class="toggle-switch" onclick="event.stopPropagation()">
+            <input type="checkbox" id="chk-parttime" class="toggle-chk">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="card-detail">
+          <label for="parttime-hours">주 몇 시간 일할 예정인가요?</label>
+          <div class="input-group">
+            <input type="number" id="parttime-hours" min="1" max="52" placeholder="예: 15">
+            <span>시간 / 주</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. 자격증 준비 -->
+      <div class="card">
+        <div class="card-header" onclick="toggleCard('chk-cert')">
+          <span class="card-title">📜 자격증 준비</span>
+          <label class="toggle-switch" onclick="event.stopPropagation()">
+            <input type="checkbox" id="chk-cert" class="toggle-chk">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="card-detail">
+          <label for="cert-duration">예상 준비 기간을 직접 작성해 주세요.</label>
+          <input type="text" id="cert-duration" placeholder="예: 3개월, 여름방학 동안, 6개월 등">
+        </div>
+      </div>
+
+      <!-- 3. 대외활동 -->
+      <div class="card">
+        <div class="card-header" onclick="toggleCard('chk-activity')">
+          <span class="card-title">🤝 대외활동</span>
+          <label class="toggle-switch" onclick="event.stopPropagation()">
+            <input type="checkbox" id="chk-activity" class="toggle-chk">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="card-detail">
+          <label for="activity-name">어떤 대외활동을 할 예정인가요?</label>
+          <input type="text" id="activity-name" placeholder="예: IT 연합동아리, 기업 서포터즈, 봉사활동 등">
+        </div>
+      </div>
+
+      <!-- 4. 복수전공 -->
+      <div class="card">
+        <div class="card-header" onclick="toggleCard('chk-doublemajor')">
+          <span class="card-title">📚 복수전공</span>
+          <label class="toggle-switch" onclick="event.stopPropagation()">
+            <input type="checkbox" id="chk-doublemajor" class="toggle-chk">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="card-detail">
+          <p class="notice">⚠️ 복수전공 선택 시, 추가 학점 이수로 인해 <strong>졸업 시기가 1학기(0.5년) 미뤄집니다.</strong></p>
+        </div>
+      </div>
+
+      <!-- 5. 휴학 -->
+      <div class="card">
+        <div class="card-header" onclick="toggleCard('chk-leave')">
+          <span class="card-title">✈️ 휴학</span>
+          <label class="toggle-switch" onclick="event.stopPropagation()">
+            <input type="checkbox" id="chk-leave" class="toggle-chk">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="card-detail">
+          <label for="leave-duration">예상 휴학 기간은 얼마인가요?</label>
+          <select id="leave-duration">
+            <option value="1">1학기 (6개월)</option>
+            <option value="2">2학기 (1년)</option>
+            <option value="3">3학기 (1년 6개월)</option>
+            <option value="4">4학기 (2년)</option>
+          </select>
+
+          <label for="leave-reason" style="margin-top: 12px;">어떤 이유로 휴학을 하시나요?</label>
+          <input type="text" id="leave-reason" placeholder="예: 어학연수, 인턴십, 창업 준비, 휴식 등">
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn">내 미래 결과 확인하기 👉</button>
+    </form>
+  </div>
+
+  <script>
+    // 카드 상단 영역 어디를 클릭해도 토글이 작동하도록 처리
+    function toggleCard(checkboxId) {
+      const chk = document.getElementById(checkboxId);
+      chk.checked = !chk.checked;
+      chk.dispatchEvent(new Event('change'));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const checkboxes = document.querySelectorAll('.toggle-chk');
+      const form = document.getElementById('simulatorForm');
+
+      // 토글 상태 변경 시 카드 활성화(펼침) 처리
+      checkboxes.forEach((chk) => {
+        chk.addEventListener('change', (e) => {
+          const card = e.target.closest('.card');
+          if (e.target.checked) {
+            card.classList.add('active');
+          } else {
+            card.classList.remove('active');
+          }
+        });
+      });
+
+      // 결과 확인 버튼 클릭 시 데이터 검증 및 저장
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const isParttime = document.getElementById('chk-parttime').checked;
+        const isCert = document.getElementById('chk-cert').checked;
+        const isActivity = document.getElementById('chk-activity').checked;
+        const isDoubleMajor = document.getElementById('chk-doublemajor').checked;
+        const isLeave = document.getElementById('chk-leave').checked;
+
+        if (!isParttime && !isCert && !isActivity && !isDoubleMajor && !isLeave) {
+          if (!confirm('선택한 활동이 없습니다. 기본 대학 생활로 결과를 확인하시겠습니까?')) return;
+        }
+
+        const parttimeHours = document.getElementById('parttime-hours').value.trim();
+        const certDuration = document.getElementById('cert-duration').value.trim();
+        const activityName = document.getElementById('activity-name').value.trim();
+        const leaveSemesters = parseInt(document.getElementById('leave-duration').value, 10);
+        const leaveReason = document.getElementById('leave-reason').value.trim();
+
+        // 필수 입력값 확인
+        if (isParttime && (!parttimeHours || parttimeHours <= 0)) {
+          alert('아르바이트 주간 근무 시간을 입력해 주세요.');
+          document.getElementById('parttime-hours').focus();
+          return;
+        }
+        if (isCert && !certDuration) {
+          alert('자격증 예상 준비 기간을 입력해 주세요.');
+          document.getElementById('cert-duration').focus();
+          return;
+        }
+        if (isActivity && !activityName) {
+          alert('어떤 대외활동을 할지 입력해 주세요.');
+          document.getElementById('activity-name').focus();
+          return;
+        }
+        if (isLeave && !leaveReason) {
+          alert('휴학 사유를 입력해 주세요.');
+          document.getElementById('leave-reason').focus();
+          return;
+        }
+
+        // 졸업 연장 학기 계산 (복수전공 +1학기, 휴학 +N학기)
+        let delayedSemesters = 0;
+        if (isDoubleMajor) delayedSemesters += 1;
+        if (isLeave) delayedSemesters += leaveSemesters;
+
+        // 결과 페이지로 전달할 데이터 객체
+        const simulationData = {
+          parttime: {
+            selected: isParttime,
+            hoursPerWeek: isParttime ? Number(parttimeHours) : 0
+          },
+          certificate: {
+            selected: isCert,
+            duration: isCert ? certDuration : ''
+          },
+          activity: {
+            selected: isActivity,
+            name: isActivity ? activityName : ''
+          },
+          doubleMajor: {
+            selected: isDoubleMajor,
+            addedSemesters: isDoubleMajor ? 1 : 0
+          },
+          leaveOfAbsence: {
+            selected: isLeave,
+            semesters: isLeave ? leaveSemesters : 0,
+            reason: isLeave ? leaveReason : ''
+          },
+          totalDelayedSemesters: delayedSemesters
+        };
+
+        // 브라우저 저장소에 데이터 저장 후 결과 페이지로 이동
+        localStorage.setItem('univSimulatorData', JSON.stringify(simulationData));
+        window.location.href = 'result.html';
+      });
+    });
+  </script>
+</body>
+</html>

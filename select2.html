@@ -53,7 +53,6 @@
       margin-bottom: 28px;
     }
 
-    /* 태블릿(2열), 모바일(1열) 반응형 처리 */
     @media (max-width: 900px) {
       .grid-wrapper {
         grid-template-columns: repeat(2, 1fr);
@@ -151,7 +150,7 @@
     }
 
     .card.active .card-detail {
-      max-height: 300px;
+      max-height: 380px;
       opacity: 1;
       margin-top: 16px;
       padding-top: 16px;
@@ -193,6 +192,12 @@
       transition: border-color 0.2s;
     }
 
+    select:disabled {
+      background-color: #f1f5f9;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
     input[type="text"]:focus,
     input[type="number"]:focus,
     select:focus {
@@ -210,10 +215,10 @@
     }
 
     .notice {
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: #b45309;
       background-color: #fef3c7;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 8px;
       line-height: 1.45;
     }
@@ -255,7 +260,7 @@
     <form id="simulatorForm">
       <div class="grid-wrapper">
 
-        <!-- 1. 아르바이트 (업종 카테고리, 시간 직접입력) -->
+        <!-- 1. 아르바이트 -->
         <div class="card">
           <div class="card-header" onclick="toggleCard('chk-parttime')">
             <span class="card-title">💰 아르바이트</span>
@@ -287,7 +292,7 @@
           </div>
         </div>
 
-        <!-- 2. 자격증 (자격증 이름, 예상 준비기간 직접입력) -->
+        <!-- 2. 자격증 -->
         <div class="card">
           <div class="card-header" onclick="toggleCard('chk-cert')">
             <span class="card-title">📜 자격증</span>
@@ -308,7 +313,7 @@
           </div>
         </div>
 
-        <!-- 3. 대외활동 (대외활동 카테고리) -->
+        <!-- 3. 대외활동 -->
         <div class="card">
           <div class="card-header" onclick="toggleCard('chk-activity')">
             <span class="card-title">🤝 대외활동</span>
@@ -332,7 +337,7 @@
           </div>
         </div>
 
-        <!-- 4. 복수전공 (졸업 1학기 지연 가정) -->
+        <!-- 4. 복수전공 (단과대학 -> 세부 학과/전공 연동) -->
         <div class="card">
           <div class="card-header" onclick="toggleCard('chk-doublemajor')">
             <span class="card-title">📚 복수전공</span>
@@ -342,11 +347,30 @@
             </label>
           </div>
           <div class="card-detail">
+            <div class="field-group">
+              <label for="doublemajor-college">단과대학 선택</label>
+              <select id="doublemajor-college">
+                <option value="">단과대학을 선택하세요</option>
+                <option value="공학대학">공학대학</option>
+                <option value="소프트웨어융합대학">소프트웨어융합대학</option>
+                <option value="첨단융합대학">첨단융합대학</option>
+                <option value="글로벌문화통상대학">글로벌문화통상대학</option>
+                <option value="커뮤니케이션&컬처대학">커뮤니케이션&amp;컬처대학</option>
+                <option value="경상대학">경상대학</option>
+                <option value="디자인대학">디자인대학</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="doublemajor-dept">학과 / 전공 선택</label>
+              <select id="doublemajor-dept" disabled>
+                <option value="">먼저 단과대학을 선택하세요</option>
+              </select>
+            </div>
             <p class="notice">⚠️ 복수전공 이수 시, 추가 학점으로 인해 <strong>졸업이 한 학기(0.5년) 느려집니다.</strong></p>
           </div>
         </div>
 
-        <!-- 5. 휴학 (휴학 기간, 휴학 사유 카테고리) -->
+        <!-- 5. 휴학 -->
         <div class="card">
           <div class="card-header" onclick="toggleCard('chk-leave')">
             <span class="card-title">⏸️ 휴학</span>
@@ -379,7 +403,7 @@
           </div>
         </div>
 
-        <!-- 6. 어학연수 (국가 및 학교 직접입력, 기간 카테고리) -->
+        <!-- 6. 어학연수 -->
         <div class="card">
           <div class="card-header" onclick="toggleCard('chk-abroad')">
             <span class="card-title">✈️ 어학연수</span>
@@ -413,6 +437,67 @@
   </div>
 
   <script>
+    // 단과대학별 학부·학과·전공 데이터
+    const majorData = {
+      "공학대학": [
+        "건축학부 - 건축학전공",
+        "건축학부 - 건축공학전공",
+        "건설환경공학과",
+        "교통물류공학과",
+        "전자공학부",
+        "배터리소재화학공학과",
+        "기계공학과",
+        "산업경영공학과",
+        "로봇공학과",
+        "에너지바이오학과",
+        "해양융합공학과",
+        "융합시스템공학과",
+        "스마트융합공학부 - 소재·부품융합전공",
+        "스마트융합공학부 - 로봇융합전공",
+        "스마트융합공학부 - 스마트ICT융합전공",
+        "스마트융합공학부 - 건축IT융합전공",
+        "스마트융합공학부 - 스마트건축구조시공융합전공"
+      ],
+      "소프트웨어융합대학": [
+        "컴퓨터학부 - 컴퓨터전공",
+        "컴퓨터학부 - 지능형클라우드전공",
+        "ICT융합학부 - 데이터인텔리전스전공",
+        "ICT융합학부 - 디자인컨버전스전공",
+        "인공지능학과",
+        "수리데이터사이언스학과"
+      ],
+      "첨단융합대학": [
+        "차세대반도체융합공학부 - 신소재·반도체공학전공",
+        "차세대반도체융합공학부 - 반도체·디스플레이공학전공",
+        "바이오신약융합학부 - 분자의약전공",
+        "바이오신약융합학부 - 바이오나노공학전공",
+        "국방지능정보융합공학부 - 지능형시스템공학전공",
+        "국방지능정보융합공학부 - 국방전략기술공학과"
+      ],
+      "글로벌문화통상대학": [
+        "글로벌문화통상학부"
+      ],
+      "커뮤니케이션&컬처대학": [
+        "광고홍보학과",
+        "문화콘텐츠학과",
+        "미디어학과",
+        "문화인류학과"
+      ],
+      "경상대학": [
+        "경제학부",
+        "회계세무학과",
+        "경영학부",
+        "보험계리학과"
+      ],
+      "디자인대학": [
+        "주얼리패션디자인학과",
+        "커뮤니케이션디자인학과",
+        "영상디자인학과",
+        "융합디자인학부",
+        "산업디자인학과"
+      ]
+    };
+
     function toggleCard(checkboxId) {
       const chk = document.getElementById(checkboxId);
       chk.checked = !chk.checked;
@@ -422,7 +507,10 @@
     document.addEventListener('DOMContentLoaded', () => {
       const checkboxes = document.querySelectorAll('.toggle-chk');
       const form = document.getElementById('simulatorForm');
+      const collegeSelect = document.getElementById('doublemajor-college');
+      const deptSelect = document.getElementById('doublemajor-dept');
 
+      // 토글 스위치 동작
       checkboxes.forEach((chk) => {
         chk.addEventListener('change', (e) => {
           const card = e.target.closest('.card');
@@ -434,6 +522,32 @@
         });
       });
 
+      // 단과대학 선택 시 해당 학과/전공 목록 채우기
+      collegeSelect.addEventListener('change', (e) => {
+        const selectedCollege = e.target.value;
+        deptSelect.innerHTML = '';
+
+        if (!selectedCollege) {
+          deptSelect.disabled = true;
+          deptSelect.innerHTML = '<option value="">먼저 단과대학을 선택하세요</option>';
+          return;
+        }
+
+        deptSelect.disabled = false;
+        const defaultOpt = document.createElement('option');
+        defaultOpt.value = '';
+        defaultOpt.textContent = '학과 / 전공을 선택하세요';
+        deptSelect.appendChild(defaultOpt);
+
+        majorData[selectedCollege].forEach((dept) => {
+          const opt = document.createElement('option');
+          opt.value = dept;
+          opt.textContent = dept;
+          deptSelect.appendChild(opt);
+        });
+      });
+
+      // 폼 제출 및 데이터 저장
       form.addEventListener('submit', (e) => {
         e.preventDefault();
 
@@ -448,7 +562,6 @@
           if (!confirm('선택한 활동이 없습니다. 기본 대학 생활로 결과를 확인하시겠습니까?')) return;
         }
 
-        // 입력값 수집
         const parttimeCategory = document.getElementById('parttime-category').value;
         const parttimeHours = document.getElementById('parttime-hours').value.trim();
 
@@ -456,6 +569,9 @@
         const certDuration = document.getElementById('cert-duration').value.trim();
 
         const activityCategory = document.getElementById('activity-category').value;
+
+        const doubleMajorCollege = collegeSelect.value;
+        const doubleMajorDept = deptSelect.value;
 
         const leaveSemesters = parseInt(document.getElementById('leave-duration').value, 10);
         const leaveReason = document.getElementById('leave-reason').value;
@@ -475,6 +591,10 @@
         if (isActivity && !activityCategory) {
           return alert('대외활동 분야를 선택해 주세요.');
         }
+        if (isDoubleMajor) {
+          if (!doubleMajorCollege) return alert('복수전공할 단과대학을 선택해 주세요.');
+          if (!doubleMajorDept) return alert('복수전공할 학과/전공을 선택해 주세요.');
+        }
         if (isLeave && !leaveReason) {
           return alert('휴학 사유를 선택해 주세요.');
         }
@@ -483,12 +603,10 @@
           if (!abroadDuration) return alert('어학연수 기간을 선택해 주세요.');
         }
 
-        // 졸업 지연 학기 계산 (복수전공 +1학기, 휴학 +선택학기)
         let delayedSemesters = 0;
         if (isDoubleMajor) delayedSemesters += 1;
         if (isLeave) delayedSemesters += leaveSemesters;
 
-        // 결과 페이지 전달용 JSON 데이터
         const simulationData = {
           parttime: {
             selected: isParttime,
@@ -506,6 +624,8 @@
           },
           doubleMajor: {
             selected: isDoubleMajor,
+            college: isDoubleMajor ? doubleMajorCollege : '',
+            department: isDoubleMajor ? doubleMajorDept : '',
             addedSemesters: isDoubleMajor ? 1 : 0
           },
           leaveOfAbsence: {
