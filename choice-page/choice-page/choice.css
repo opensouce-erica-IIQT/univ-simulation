@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f7fc; color: #20243a; font-family: system-ui, sans-serif; }
+.choice-page { max-width: 680px; margin: 40px auto; padding: 24px; }
+header small { color: #5558b8; font-weight: 700; }
+h1 { font-size: clamp(24px, 5vw, 34px); margin: 12px 0; }
+header p { color: #606579; }
+.choice-card { background: white; border: 1px solid #dce0ea; border-radius: 14px; padding: 20px; margin: 14px 0; }
+.choice-card.active { border-color: #6366f1; }
+.switch-row { display: flex; align-items: center; gap: 10px; cursor: pointer; position: relative; }
+.switch-row strong { margin-right: auto; font-size: 18px; }
+.toggle { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.track { width: 46px; height: 26px; background: #818797; border-radius: 20px; position: relative; }
+.track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: white; transition: transform .2s; }
+.toggle:checked + .track { background: #5558dc; }
+.toggle:checked + .track::after { transform: translateX(20px); }
+.toggle:focus-visible + .track { outline: 3px solid #20243a; outline-offset: 3px; }
+.state { width: 30px; font-size: 12px; }
+fieldset { border: 0; border-top: 1px solid #e5e7eb; padding: 16px 0 0; margin: 16px 0 0; min-width: 0; }
+fieldset[hidden] { display: none; }
+fieldset label { display: block; margin-bottom: 12px; font-size: 14px; }
+fieldset input, fieldset select { display: block; width: 100%; padding: 11px; margin-top: 6px; border: 1px solid #cbd0dc; border-radius: 8px; font: inherit; background: white; color: inherit; }
+fieldset p { margin: 0; line-height: 1.6; }
+button { width: 100%; padding: 15px; border: 0; border-radius: 10px; background: #5558dc; color: white; font: inherit; font-weight: bold; cursor: pointer; }
+#message { line-height: 1.5; }
