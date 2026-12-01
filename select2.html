@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>대학생 미래 시뮬레이터 - 활동 선택</title>
+  <title>Parallel U - 대학생 미래 시뮬레이터 (활동 선택)</title>
   <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -12,72 +14,423 @@
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     }
 
+    :root {
+      --primary-navy: #1e3a6e;
+      --primary-navy-hover: #152b54;
+      --accent-blue: #3b66b5;
+      --bg-page: #f7f9fc;
+      --border-color: #d9e1ec;
+      --text-dark: #111827;
+      --text-muted: #64748b;
+    }
+
     body {
-      background-color: #f4f6f9;
-      color: #1e293b;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      background-color: var(--bg-page);
+      color: var(--text-dark);
       min-height: 100vh;
-      padding: 40px 20px;
     }
 
-    .container {
-      width: 100%;
-      max-width: 1040px;
+    /* 1. 상단 네비게이션 바 (메인 페이지와 동일) */
+    .top-nav {
+      background: #ffffff;
+      border-bottom: 1px solid #e5e9f0;
+      padding: 14px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 32px;
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
-    header h1 {
-      font-size: 1.9rem;
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-navy);
+      text-decoration: none;
+    }
+
+    .logo-icon {
+      background-color: var(--primary-navy);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .divider {
+      width: 1px;
+      height: 14px;
+      background-color: #cbd5e1;
+    }
+
+    .sub-brand {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .step-badge {
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* 2. 메인 컨테이너 */
+    .main-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 60px;
+    }
+
+    /* 타이틀 영역 */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-navy);
+      letter-spacing: 0.08em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 8px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 2px;
+      background-color: var(--primary-navy);
+    }
+
+    .page-header h1 {
+      font-size: 2.15rem;
+      font-weight: 800;
       color: #0f172a;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
     }
 
-    header p {
-      font-size: 1rem;
+    .page-header h1 span {
+      color: var(--primary-navy);
+    }
+
+    .page-header p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .progress-box {
+      min-width: 180px;
+      text-align: right;
+    }
+
+    .progress-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-text strong {
+      color: var(--primary-navy);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 6px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 16.6%;
+      background-color: var(--primary-navy);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* 3. 좌우 2단 레이아웃 (좌: PLAYER CARD / 우: 선택지 패널) */
+    .content-layout {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .content-layout {
+        grid-template-columns: 1fr;
+      }
+      .top-nav {
+        padding: 14px 20px;
+      }
+    }
+
+    /* 좌측 PLAYER CARD (메인 페이지 디자인 계승) */
+    .player-card {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+      overflow: hidden;
+      position: sticky;
+      top: 24px;
+    }
+
+    .player-card-top {
+      background-color: var(--primary-navy);
+      color: #ffffff;
+      padding: 11px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #cbd5e1;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background-color: #60a5fa;
+      border-radius: 50%;
+    }
+
+    /* 캐릭터 이미지 뷰파인더 영역 */
+    .character-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .character-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      display: block;
+    }
+
+    /* 모서리 뷰파인더 가이드선 (메인 페이지 디테일) */
+    .corner {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-color: rgba(255, 255, 255, 0.85);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .corner.tl { top: 10px; left: 10px; border-width: 2px 0 0 2px; }
+    .corner.tr { top: 10px; right: 10px; border-width: 2px 2px 0 0; }
+    .corner.bl { bottom: 10px; left: 10px; border-width: 0 0 2px 2px; }
+    .corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
+
+    .player-info-body {
+      padding: 18px 20px 20px;
+    }
+
+    .player-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #eef2f6;
+      margin-bottom: 14px;
+    }
+
+    .player-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 3px;
+    }
+
+    .player-major {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .barcode {
+      font-family: monospace;
+      font-size: 1.1rem;
+      letter-spacing: -1.5px;
+      color: #94a3b8;
+      user-select: none;
+    }
+
+    .player-spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      margin-bottom: 8px;
+    }
+
+    .player-spec-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .spec-label {
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spec-value {
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    /* 단독 실행 테스트용 캐릭터 전환 바 */
+    .preview-switcher {
+      background-color: #f8fafc;
+      border-top: 1px solid #eef2f6;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .preview-switcher span {
+      font-size: 0.72rem;
       color: #64748b;
+      font-weight: 600;
     }
 
-    /* 3 x 2 가로 그리드 레이아웃 */
+    .preview-btns {
+      display: flex;
+      gap: 4px;
+    }
+
+    .preview-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #475569;
+      font-size: 0.7rem;
+      padding: 3px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .preview-btn.active {
+      background: var(--primary-navy);
+      color: #fff;
+      border-color: var(--primary-navy);
+    }
+
+    /* 4. 우측 활동 선택 패널 */
+    .selection-panel {
+      background: #ffffff;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+      padding: 26px 28px;
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .panel-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background-color: #eef2ff;
+      color: var(--primary-navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    /* 3 x 2 활동 카드 그리드 */
     .grid-wrapper {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 14px;
       align-items: start;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1120px) {
       .grid-wrapper {
         grid-template-columns: repeat(2, 1fr);
       }
     }
+
     @media (max-width: 600px) {
       .grid-wrapper {
         grid-template-columns: 1fr;
       }
     }
 
-    /* 카드 디자인 */
-    .card {
+    .activity-card {
       background: #ffffff;
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-      border: 2px solid transparent;
-      transition: all 0.25s ease;
+      border: 1.5px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      transition: all 0.2s ease;
     }
 
-    .card.active {
-      border-color: #4f46e5;
-      background-color: #fafaff;
-      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.1);
+    .activity-card:hover {
+      border-color: #94a3b8;
+    }
+
+    .activity-card.active {
+      border-color: var(--primary-navy);
+      background-color: #f8faff;
+      box-shadow: 0 4px 12px rgba(30, 58, 110, 0.08);
     }
 
     .card-header {
@@ -89,19 +442,20 @@
     }
 
     .card-title {
-      font-size: 1.15rem;
+      font-size: 1rem;
       font-weight: 700;
+      color: #1e293b;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
-    /* 토글 스위치 */
+    /* 네이비 토글 스위치 */
     .toggle-switch {
       position: relative;
       display: inline-block;
-      width: 46px;
-      height: 25px;
+      width: 42px;
+      height: 23px;
       flex-shrink: 0;
     }
 
@@ -116,29 +470,29 @@
       cursor: pointer;
       top: 0; left: 0; right: 0; bottom: 0;
       background-color: #cbd5e1;
-      transition: 0.3s;
+      transition: 0.25s;
       border-radius: 34px;
     }
 
     .slider:before {
       position: absolute;
       content: "";
-      height: 19px;
-      width: 19px;
+      height: 17px;
+      width: 17px;
       left: 3px;
       bottom: 3px;
       background-color: white;
-      transition: 0.3s;
+      transition: 0.25s;
       border-radius: 50%;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
     }
 
     input:checked + .slider {
-      background-color: #4f46e5;
+      background-color: var(--primary-navy);
     }
 
     input:checked + .slider:before {
-      transform: translateX(21px);
+      transform: translateX(19px);
     }
 
     /* 세부 입력 영역 */
@@ -146,19 +500,19 @@
       max-height: 0;
       overflow: hidden;
       opacity: 0;
-      transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.3s ease, padding-top 0.3s ease;
+      transition: max-height 0.3s ease, opacity 0.25s ease, margin-top 0.25s ease, padding-top 0.25s ease;
     }
 
-    .card.active .card-detail {
-      max-height: 380px;
+    .activity-card.active .card-detail {
+      max-height: 360px;
       opacity: 1;
-      margin-top: 16px;
-      padding-top: 16px;
+      margin-top: 14px;
+      padding-top: 14px;
       border-top: 1px solid #e2e8f0;
     }
 
     .field-group {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .field-group:last-child {
@@ -167,26 +521,27 @@
 
     .card-detail label {
       display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #475569;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
       margin-bottom: 5px;
     }
 
     .input-inline {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     input[type="text"],
     input[type="number"],
     select {
       width: 100%;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border: 1px solid #cbd5e1;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
+      color: #1e293b;
       background-color: #fff;
       outline: none;
       transition: border-color 0.2s;
@@ -201,47 +556,71 @@
     input[type="text"]:focus,
     input[type="number"]:focus,
     select:focus {
-      border-color: #4f46e5;
+      border-color: var(--primary-navy);
     }
 
     .input-inline input {
-      width: 100px;
+      width: 90px;
     }
 
     .input-inline span {
-      font-size: 0.9rem;
-      color: #475569;
+      font-size: 0.83rem;
+      color: var(--text-muted);
       white-space: nowrap;
     }
 
     .notice {
-      font-size: 0.83rem;
-      color: #b45309;
-      background-color: #fef3c7;
-      padding: 9px 11px;
+      font-size: 0.8rem;
+      color: #9a3412;
+      background-color: #fff7ed;
+      border: 1px solid #ffedd5;
+      padding: 9px 10px;
       border-radius: 8px;
       line-height: 1.45;
     }
 
+    /* 하단 버튼 그룹 */
+    .action-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .prev-btn {
+      padding: 14px 20px;
+      background-color: #f1f5f9;
+      color: #475569;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .prev-btn:hover {
+      background-color: #e2e8f0;
+    }
+
     .submit-btn {
-      display: block;
-      width: 100%;
-      max-width: 400px;
-      margin: 0 auto;
-      padding: 16px;
-      background-color: #4f46e5;
-      color: white;
-      font-size: 1.05rem;
+      flex: 1;
+      padding: 15px;
+      background-color: var(--primary-navy);
+      color: #ffffff;
+      font-size: 1rem;
       font-weight: 700;
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
       transition: background-color 0.2s, transform 0.1s;
     }
 
     .submit-btn:hover {
-      background-color: #4338ca;
+      background-color: var(--primary-navy-hover);
     }
 
     .submit-btn:active {
@@ -251,192 +630,287 @@
 </head>
 <body>
 
-  <div class="container">
-    <header>
-      <h1>🎓 대학생 미래 시뮬레이터</h1>
-      <p>원하는 활동의 토글을 켜고 세부 계획을 입력해 주세요!</p>
-    </header>
+  <!-- 상단 네비게이션 -->
+  <nav class="top-nav">
+    <div class="brand-area">
+      <a href="index.html" class="logo-box">
+        <span class="logo-icon">//</span>
+        <span>Parallel U</span>
+      </a>
+      <span class="divider"></span>
+      <span class="sub-brand">대학생 미래 시뮬레이터</span>
+    </div>
+    <div class="step-badge">
+      <span>🎯</span>
+      <span>활동 선택</span>
+    </div>
+  </nav>
 
-    <form id="simulatorForm">
-      <div class="grid-wrapper">
+  <div class="main-container">
+    <!-- 페이지 타이틀 -->
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">ACTIVITY SETUP</div>
+        <h1>나만의 <span>대학 활동</span> 선택하기</h1>
+        <p>다음 학기부터 도전할 활동을 켜고, 세부 계획을 설정해 보세요.</p>
+      </div>
+      <div class="progress-box">
+        <div class="progress-text">선택된 활동 <strong id="selectedCount">0</strong> / 6</div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
 
-        <!-- 1. 아르바이트 -->
-        <div class="card">
-          <div class="card-header" onclick="toggleCard('chk-parttime')">
-            <span class="card-title">💰 아르바이트</span>
-            <label class="toggle-switch" onclick="event.stopPropagation()">
-              <input type="checkbox" id="chk-parttime" class="toggle-chk">
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="card-detail">
-            <div class="field-group">
-              <label for="parttime-category">업종 선택</label>
-              <select id="parttime-category">
-                <option value="">업종을 선택하세요</option>
-                <option value="카페/베이커리">카페 / 베이커리</option>
-                <option value="음식점/서빙">음식점 / 서빙</option>
-                <option value="편의점/매장관리">편의점 / 매장관리</option>
-                <option value="과외/학원강사">과외 / 학원강사</option>
-                <option value="사무보조/행정보조">사무보조 / 행정보조</option>
-                <option value="기타">기타</option>
-              </select>
+    <!-- 좌우 2단 레이아웃 -->
+    <div class="content-layout">
+
+      <!-- 좌측: PLAYER CARD (성별/병역에 따른 캐릭터 이미지 출력) -->
+      <aside class="player-card">
+        <div class="player-card-top">
+          <span>✦ PLAYER CARD</span>
+          <span class="live-badge"><span class="live-dot"></span>실시간 미리보기</span>
+        </div>
+
+        <div class="character-frame">
+          <!-- 이미지 경로: 같은 폴더 또는 assets 폴더에 erica-female.jpg, erica-male.jpg, erica-served.jpg 배치 -->
+          <img id="characterImg" src="erica-male.jpg" alt="플레이어 캐릭터">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+        </div>
+
+        <div class="player-info-body">
+          <div class="player-name-row">
+            <div>
+              <div class="player-name" id="cardNickname">새로운 플레이어</div>
+              <div class="player-major" id="cardMajor">전공 미입력</div>
             </div>
-            <div class="field-group">
-              <label for="parttime-hours">주간 근무 시간</label>
-              <div class="input-inline">
-                <input type="number" id="parttime-hours" min="1" max="52" placeholder="예: 15">
-                <span>시간 / 주</span>
+            <div class="barcode">|| ||| | |||| ||</div>
+          </div>
+
+          <div class="player-spec-row">
+            <span class="spec-label">📖 학년 · 학기</span>
+            <span class="spec-value" id="cardGrade">—</span>
+          </div>
+          <div class="player-spec-row">
+            <span class="spec-label">👤 나이 · 성별</span>
+            <span class="spec-value" id="cardAgeGender">남성 (미필)</span>
+          </div>
+        </div>
+
+        <!-- 테스트용 캐릭터 확인 버튼 (프로필 연동 전에도 이미지 전환 확인 가능) -->
+        <div class="preview-switcher">
+          <span>캐릭터 확인</span>
+          <div class="preview-btns">
+            <button type="button" class="preview-btn" data-type="female" onclick="setCharacterPreview('female')">여성</button>
+            <button type="button" class="preview-btn active" data-type="male" onclick="setCharacterPreview('male')">미필</button>
+            <button type="button" class="preview-btn" data-type="served" onclick="setCharacterPreview('served')">군필</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 우측: 활동 선택 패널 -->
+      <section class="selection-panel">
+        <div class="panel-title">
+          <span class="panel-icon">⚡</span>
+          <span>시뮬레이션 활동 설정</span>
+        </div>
+
+        <form id="simulatorForm">
+          <div class="grid-wrapper">
+
+            <!-- 1. 아르바이트 -->
+            <div class="activity-card">
+              <div class="card-header" onclick="toggleCard('chk-parttime')">
+                <span class="card-title">💰 아르바이트</span>
+                <label class="toggle-switch" onclick="event.stopPropagation()">
+                  <input type="checkbox" id="chk-parttime" class="toggle-chk">
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="card-detail">
+                <div class="field-group">
+                  <label for="parttime-category">업종 선택</label>
+                  <select id="parttime-category">
+                    <option value="">업종을 선택하세요</option>
+                    <option value="카페/베이커리">카페 / 베이커리</option>
+                    <option value="음식점/서빙">음식점 / 서빙</option>
+                    <option value="편의점/매장관리">편의점 / 매장관리</option>
+                    <option value="과외/학원강사">과외 / 학원강사</option>
+                    <option value="사무보조/행정보조">사무보조 / 행정보조</option>
+                    <option value="기타">기타</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="parttime-hours">주간 근무 시간</label>
+                  <div class="input-inline">
+                    <input type="number" id="parttime-hours" min="1" max="52" placeholder="예: 15">
+                    <span>시간 / 주</span>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
 
-        <!-- 2. 자격증 -->
-        <div class="card">
-          <div class="card-header" onclick="toggleCard('chk-cert')">
-            <span class="card-title">📜 자격증</span>
-            <label class="toggle-switch" onclick="event.stopPropagation()">
-              <input type="checkbox" id="chk-cert" class="toggle-chk">
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="card-detail">
-            <div class="field-group">
-              <label for="cert-name">자격증 이름</label>
-              <input type="text" id="cert-name" placeholder="예: 정보처리기사, 토익, 컴활 1급">
+            <!-- 2. 자격증 -->
+            <div class="activity-card">
+              <div class="card-header" onclick="toggleCard('chk-cert')">
+                <span class="card-title">📜 자격증</span>
+                <label class="toggle-switch" onclick="event.stopPropagation()">
+                  <input type="checkbox" id="chk-cert" class="toggle-chk">
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="card-detail">
+                <div class="field-group">
+                  <label for="cert-name">자격증 이름</label>
+                  <input type="text" id="cert-name" placeholder="예: 정보처리기사, 토익, 컴활 1급">
+                </div>
+                <div class="field-group">
+                  <label for="cert-duration">예상 준비 기간</label>
+                  <input type="text" id="cert-duration" placeholder="예: 3개월, 방학 동안">
+                </div>
+              </div>
             </div>
-            <div class="field-group">
-              <label for="cert-duration">예상 준비 기간</label>
-              <input type="text" id="cert-duration" placeholder="예: 3개월, 방학 동안">
-            </div>
-          </div>
-        </div>
 
-        <!-- 3. 대외활동 -->
-        <div class="card">
-          <div class="card-header" onclick="toggleCard('chk-activity')">
-            <span class="card-title">🤝 대외활동</span>
-            <label class="toggle-switch" onclick="event.stopPropagation()">
-              <input type="checkbox" id="chk-activity" class="toggle-chk">
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="card-detail">
-            <div class="field-group">
-              <label for="activity-category">대외활동 분야</label>
-              <select id="activity-category">
-                <option value="">활동 분야를 선택하세요</option>
-                <option value="서포터즈/마케터">서포터즈 / 마케터</option>
-                <option value="연합동아리/학회">연합동아리 / 학회</option>
-                <option value="공모전/해커톤">공모전 / 해커톤</option>
-                <option value="봉사활동/멘토링">봉사활동 / 멘토링</option>
-                <option value="기자단/콘텐츠제작">기자단 / 콘텐츠 제작</option>
-              </select>
+            <!-- 3. 대외활동 -->
+            <div class="activity-card">
+              <div class="card-header" onclick="toggleCard('chk-activity')">
+                <span class="card-title">🤝 대외활동</span>
+                <label class="toggle-switch" onclick="event.stopPropagation()">
+                  <input type="checkbox" id="chk-activity" class="toggle-chk">
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="card-detail">
+                <div class="field-group">
+                  <label for="activity-category">대외활동 분야</label>
+                  <select id="activity-category">
+                    <option value="">활동 분야를 선택하세요</option>
+                    <option value="서포터즈/마케터">서포터즈 / 마케터</option>
+                    <option value="연합동아리/학회">연합동아리 / 학회</option>
+                    <option value="공모전/해커톤">공모전 / 해커톤</option>
+                    <option value="봉사활동/멘토링">봉사활동 / 멘토링</option>
+                    <option value="기자단/콘텐츠제작">기자단 / 콘텐츠 제작</option>
+                  </select>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
 
-        <!-- 4. 복수전공 (단과대학 -> 세부 학과/전공 연동) -->
-        <div class="card">
-          <div class="card-header" onclick="toggleCard('chk-doublemajor')">
-            <span class="card-title">📚 복수전공</span>
-            <label class="toggle-switch" onclick="event.stopPropagation()">
-              <input type="checkbox" id="chk-doublemajor" class="toggle-chk">
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="card-detail">
-            <div class="field-group">
-              <label for="doublemajor-college">단과대학 선택</label>
-              <select id="doublemajor-college">
-                <option value="">단과대학을 선택하세요</option>
-                <option value="공학대학">공학대학</option>
-                <option value="소프트웨어융합대학">소프트웨어융합대학</option>
-                <option value="첨단융합대학">첨단융합대학</option>
-                <option value="글로벌문화통상대학">글로벌문화통상대학</option>
-                <option value="커뮤니케이션&컬처대학">커뮤니케이션&amp;컬처대학</option>
-                <option value="경상대학">경상대학</option>
-                <option value="디자인대학">디자인대학</option>
-              </select>
+            <!-- 4. 복수전공 -->
+            <div class="activity-card">
+              <div class="card-header" onclick="toggleCard('chk-doublemajor')">
+                <span class="card-title">📚 복수전공</span>
+                <label class="toggle-switch" onclick="event.stopPropagation()">
+                  <input type="checkbox" id="chk-doublemajor" class="toggle-chk">
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="card-detail">
+                <div class="field-group">
+                  <label for="doublemajor-college">단과대학 선택</label>
+                  <select id="doublemajor-college">
+                    <option value="">단과대학을 선택하세요</option>
+                    <option value="공학대학">공학대학</option>
+                    <option value="소프트웨어융합대학">소프트웨어융합대학</option>
+                    <option value="첨단융합대학">첨단융합대학</option>
+                    <option value="글로벌문화통상대학">글로벌문화통상대학</option>
+                    <option value="커뮤니케이션&컬처대학">커뮤니케이션&amp;컬처대학</option>
+                    <option value="경상대학">경상대학</option>
+                    <option value="디자인대학">디자인대학</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="doublemajor-dept">학과 / 전공 선택</label>
+                  <select id="doublemajor-dept" disabled>
+                    <option value="">먼저 단과대학을 선택하세요</option>
+                  </select>
+                </div>
+                <p class="notice">⚠️ 복수전공 이수 시, 추가 학점으로 인해 <strong>졸업이 한 학기(0.5년) 느려집니다.</strong></p>
+              </div>
             </div>
-            <div class="field-group">
-              <label for="doublemajor-dept">학과 / 전공 선택</label>
-              <select id="doublemajor-dept" disabled>
-                <option value="">먼저 단과대학을 선택하세요</option>
-              </select>
-            </div>
-            <p class="notice">⚠️ 복수전공 이수 시, 추가 학점으로 인해 <strong>졸업이 한 학기(0.5년) 느려집니다.</strong></p>
-          </div>
-        </div>
 
-        <!-- 5. 휴학 -->
-        <div class="card">
-          <div class="card-header" onclick="toggleCard('chk-leave')">
-            <span class="card-title">⏸️ 휴학</span>
-            <label class="toggle-switch" onclick="event.stopPropagation()">
-              <input type="checkbox" id="chk-leave" class="toggle-chk">
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="card-detail">
-            <div class="field-group">
-              <label for="leave-duration">휴학 기간</label>
-              <select id="leave-duration">
-                <option value="1">1학기 (6개월)</option>
-                <option value="2">2학기 (1년)</option>
-                <option value="3">3학기 (1년 6개월)</option>
-                <option value="4">4학기 (2년)</option>
-              </select>
+            <!-- 5. 휴학 -->
+            <div class="activity-card">
+              <div class="card-header" onclick="toggleCard('chk-leave')">
+                <span class="card-title">⏸️ 휴학</span>
+                <label class="toggle-switch" onclick="event.stopPropagation()">
+                  <input type="checkbox" id="chk-leave" class="toggle-chk">
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="card-detail">
+                <div class="field-group">
+                  <label for="leave-duration">휴학 기간</label>
+                  <select id="leave-duration">
+                    <option value="1">1학기 (6개월)</option>
+                    <option value="2">2학기 (1년)</option>
+                    <option value="3">3학기 (1년 6개월)</option>
+                    <option value="4">4학기 (2년)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="leave-reason">휴학 사유</label>
+                  <select id="leave-reason">
+                    <option value="">휴학 사유를 선택하세요</option>
+                    <option value="인턴십/직무경험">인턴십 / 직무 경험</option>
+                    <option value="취업/시험준비">취업 / 자격증·고시 준비</option>
+                    <option value="창업/개인프로젝트">창업 / 개인 프로젝트</option>
+                    <option value="재충전/여행">재충전 / 여행 / 번아웃 휴식</option>
+                    <option value="군입대">군 입대</option>
+                  </select>
+                </div>
+              </div>
             </div>
-            <div class="field-group">
-              <label for="leave-reason">휴학 사유</label>
-              <select id="leave-reason">
-                <option value="">휴학 사유를 선택하세요</option>
-                <option value="인턴십/직무경험">인턴십 / 직무 경험</option>
-                <option value="취업/시험준비">취업 / 자격증·고시 준비</option>
-                <option value="창업/개인프로젝트">창업 / 개인 프로젝트</option>
-                <option value="재충전/여행">재충전 / 여행 / 번아웃 휴식</option>
-                <option value="군입대">군 입대</option>
-              </select>
-            </div>
-          </div>
-        </div>
 
-        <!-- 6. 어학연수 -->
-        <div class="card">
-          <div class="card-header" onclick="toggleCard('chk-abroad')">
-            <span class="card-title">✈️ 어학연수</span>
-            <label class="toggle-switch" onclick="event.stopPropagation()">
-              <input type="checkbox" id="chk-abroad" class="toggle-chk">
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="card-detail">
-            <div class="field-group">
-              <label for="abroad-place">국가 및 학교(어학원)</label>
-              <input type="text" id="abroad-place" placeholder="예: 캐나다 밴쿠버 ILAC, 영국 런던 등">
+            <!-- 6. 어학연수 -->
+            <div class="activity-card">
+              <div class="card-header" onclick="toggleCard('chk-abroad')">
+                <span class="card-title">✈️ 어학연수</span>
+                <label class="toggle-switch" onclick="event.stopPropagation()">
+                  <input type="checkbox" id="chk-abroad" class="toggle-chk">
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="card-detail">
+                <div class="field-group">
+                  <label for="abroad-place">국가 및 학교(어학원)</label>
+                  <input type="text" id="abroad-place" placeholder="예: 캐나다 밴쿠버 ILAC, 영국 런던 등">
+                </div>
+                <div class="field-group">
+                  <label for="abroad-duration">연수 기간</label>
+                  <select id="abroad-duration">
+                    <option value="">기간을 선택하세요</option>
+                    <option value="1개월 (단기)">1개월 (단기)</option>
+                    <option value="3개월">3개월</option>
+                    <option value="6개월 (1학기)">6개월 (1학기)</option>
+                    <option value="1년 (2학기)">1년 (2학기)</option>
+                  </select>
+                </div>
+              </div>
             </div>
-            <div class="field-group">
-              <label for="abroad-duration">연수 기간</label>
-              <select id="abroad-duration">
-                <option value="">기간을 선택하세요</option>
-                <option value="1개월 (단기)">1개월 (단기)</option>
-                <option value="3개월">3개월</option>
-                <option value="6개월 (1학기)">6개월 (1학기)</option>
-                <option value="1년 (2학기)">1년 (2학기)</option>
-              </select>
-            </div>
+
           </div>
-        </div>
 
-      </div>
+          <div class="action-row">
+            <button type="button" class="prev-btn" onclick="history.back()">← 이전 단계</button>
+            <button type="submit" class="submit-btn">▶ 시뮬레이션 결과 확인하기</button>
+          </div>
+        </form>
+      </section>
 
-      <button type="submit" class="submit-btn">내 미래 결과 확인하기 👉</button>
-    </form>
+    </div>
   </div>
 
   <script>
+    // 캐릭터 이미지 경로 설정 (폴더 위치가 다를 경우 여기 파일명만 수정하세요)
+    const CHARACTER_IMAGES = {
+      female: 'erica-female.jpg',
+      male: 'erica-male.jpg',
+      served: 'erica-served.jpg'
+    };
+
     // 단과대학별 학부·학과·전공 데이터
     const majorData = {
       "공학대학": [
@@ -498,31 +972,95 @@
       ]
     };
 
+    // 캐릭터 이미지 전환 함수
+    function setCharacterPreview(type) {
+      const imgEl = document.getElementById('characterImg');
+      imgEl.src = CHARACTER_IMAGES[type] || CHARACTER_IMAGES.male;
+
+      document.querySelectorAll('.preview-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.type === type);
+      });
+    }
+
+    // 이전 페이지(프로필 입력)에서 저장한 데이터 불러와서 PLAYER CARD 채우기
+    function loadPlayerProfile() {
+      // 팀원이 사용할 수 있는 여러 localStorage 키 이름에 대응
+      const rawProfile =
+        localStorage.getItem('playerProfile') ||
+        localStorage.getItem('profileData') ||
+        localStorage.getItem('userProfile');
+
+      if (!rawProfile) return;
+
+      try {
+        const profile = JSON.parse(rawProfile);
+
+        if (profile.nickname) {
+          document.getElementById('cardNickname').textContent = profile.nickname;
+        }
+        if (profile.major) {
+          document.getElementById('cardMajor').textContent = profile.major;
+        }
+        if (profile.grade && profile.semester) {
+          document.getElementById('cardGrade').textContent = `${profile.grade}학년 · ${profile.semester}학기`;
+        }
+
+        const gender = profile.gender || '남성';
+        const military = profile.military || profile.militaryStatus || '';
+        const ageText = profile.age ? `${profile.age}세 · ` : '';
+
+        if (gender === '여성' || gender === 'female') {
+          setCharacterPreview('female');
+          document.getElementById('cardAgeGender').textContent = `${ageText}여성`;
+        } else {
+          if (military === '군필' || military === 'served') {
+            setCharacterPreview('served');
+            document.getElementById('cardAgeGender').textContent = `${ageText}남성 (군필)`;
+          } else {
+            setCharacterPreview('male');
+            document.getElementById('cardAgeGender').textContent = `${ageText}남성 (미필)`;
+          }
+        }
+      } catch (err) {
+        console.warn('프로필 데이터 파싱 오류:', err);
+      }
+    }
+
     function toggleCard(checkboxId) {
       const chk = document.getElementById(checkboxId);
       chk.checked = !chk.checked;
       chk.dispatchEvent(new Event('change'));
     }
 
+    function updateProgress() {
+      const total = 6;
+      const checkedCount = document.querySelectorAll('.toggle-chk:checked').length;
+      document.getElementById('selectedCount').textContent = checkedCount;
+      document.getElementById('progressFill').style.width = `${(checkedCount / total) * 100}%`;
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      loadPlayerProfile();
+
       const checkboxes = document.querySelectorAll('.toggle-chk');
       const form = document.getElementById('simulatorForm');
       const collegeSelect = document.getElementById('doublemajor-college');
       const deptSelect = document.getElementById('doublemajor-dept');
 
-      // 토글 스위치 동작
+      // 토글 스위치 동작 및 상단 게이지 업데이트
       checkboxes.forEach((chk) => {
         chk.addEventListener('change', (e) => {
-          const card = e.target.closest('.card');
+          const card = e.target.closest('.activity-card');
           if (e.target.checked) {
             card.classList.add('active');
           } else {
             card.classList.remove('active');
           }
+          updateProgress();
         });
       });
 
-      // 단과대학 선택 시 해당 학과/전공 목록 채우기
+      // 단과대학 선택 시 세부 학과/전공 연동
       collegeSelect.addEventListener('change', (e) => {
         const selectedCollege = e.target.value;
         deptSelect.innerHTML = '';
