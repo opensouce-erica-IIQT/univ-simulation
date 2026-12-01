@@ -1,0 +1,41 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f7f9fc;
+  color: #111827;
+  font: 1rem/1.6 "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+}
+.history-page { max-width: 1040px; margin: 0 auto; padding: 36px 20px 60px; }
+a { color: #1e3a6e; font-weight: 700; text-decoration: none; }
+h1 { margin: 16px 0 4px; font-size: 1.9rem; }
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+  align-items: start;
+  margin: 24px 0;
+}
+.history-photo, .history-record {
+  margin: 0;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #d9e1ec;
+  border-radius: 12px;
+}
+.history-photo img { display: block; width: 100%; border-radius: 8px; }
+.history-photo figcaption { margin-top: 8px; font-size: .85rem; overflow-wrap: anywhere; }
+.history-record { margin-bottom: 18px; }
+.history-record h2 { margin: 0; font-size: 1.1rem; }
+.history-record time { color: #64748b; font-size: .85rem; }
+.history-record dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0 0; }
+.history-record dt { color: #64748b; }
+.history-record dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+#refresh-history {
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #1e3a6e;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}

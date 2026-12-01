@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>저장된 내역 | Parallel U</title>
+  <link rel="stylesheet" href="./history.css">
+  <script defer src="./history.js"></script>
+  <script defer src="./history-page.js"></script>
+</head>
+<body>
+  <main class="history-page">
+    <a href="./result.html">← 결과 화면으로</a>
+    <h1>저장된 내역</h1>
+    <p>결과 화면에서 저장한 사진과 내용이 여기에 표시됩니다.</p>
+
+    <div id="photo-list" class="photo-grid" aria-live="polite"></div>
+
+    <div id="history-list" aria-live="polite"></div>
+    <button type="button" id="refresh-history">새로고침</button>
+  </main>
+</body>
+</html>
