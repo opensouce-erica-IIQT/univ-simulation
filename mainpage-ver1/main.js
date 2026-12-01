@@ -100,5 +100,32 @@
 
   window.addEventListener("pageshow", updatePreview);
   updatePreview();
+  form.addEventListener("submit", () => {
+  const age = getAge();
+
+  if (
+    !fields.nickname.value.trim() ||
+    !fields.major.value.trim() ||
+    !fields.year.value ||
+    !fields.semester.value ||
+    age === null
+  ) {
+    return;
+  }
+
+  try {
+    window.ParallelHistory.savePage("profile", "기본 프로필", {
+      "닉네임": fields.nickname.value.trim(),
+      "전공": fields.major.value.trim(),
+      "학년": fields.year.value + "학년",
+      "학기": fields.semester.value + "학기",
+      "나이": age + "세",
+      "성별": genderNames[fields.gender.value] || "",
+      "병역 상태": militaryNames[fields.military.value] || ""
+    });
+  } catch {
+    // 저장이 안 돼도 기존 화면은 계속 동작하게 합니다.
+  }
+});
 })();
 
