@@ -30,7 +30,7 @@
       min-height: 100vh;
     }
 
-    /* 1. 상단 네비게이션 바 (메인 페이지와 동일) */
+    /* 1. 상단 네비게이션 바 */
     .top-nav {
       background: #ffffff;
       border-bottom: 1px solid #e5e9f0;
@@ -174,13 +174,13 @@
 
     .progress-bar-fill {
       height: 100%;
-      width: 16.6%;
+      width: 0%;
       background-color: var(--primary-navy);
       border-radius: 999px;
       transition: width 0.3s ease;
     }
 
-    /* 3. 좌우 2단 레이아웃 (좌: PLAYER CARD / 우: 선택지 패널) */
+    /* 3. 좌우 2단 레이아웃 */
     .content-layout {
       display: grid;
       grid-template-columns: 310px 1fr;
@@ -197,7 +197,7 @@
       }
     }
 
-    /* 좌측 PLAYER CARD (메인 페이지 디자인 계승) */
+    /* 좌측 PLAYER CARD */
     .player-card {
       background: #ffffff;
       border-radius: 16px;
@@ -253,7 +253,7 @@
       display: block;
     }
 
-    /* 모서리 뷰파인더 가이드선 (메인 페이지 디테일) */
+    /* 모서리 뷰파인더 가이드선 */
     .corner {
       position: absolute;
       width: 12px;
@@ -268,7 +268,7 @@
     .corner.br { bottom: 10px; right: 10px; border-width: 0 2px 2px 0; }
 
     .player-info-body {
-      padding: 18px 20px 20px;
+      padding: 18px 20px 22px;
     }
 
     .player-name-row {
@@ -322,45 +322,6 @@
     .spec-value {
       font-weight: 700;
       color: #1e293b;
-    }
-
-    /* 단독 실행 테스트용 캐릭터 전환 바 */
-    .preview-switcher {
-      background-color: #f8fafc;
-      border-top: 1px solid #eef2f6;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .preview-switcher span {
-      font-size: 0.72rem;
-      color: #64748b;
-      font-weight: 600;
-    }
-
-    .preview-btns {
-      display: flex;
-      gap: 4px;
-    }
-
-    .preview-btn {
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #475569;
-      font-size: 0.7rem;
-      padding: 3px 7px;
-      border-radius: 5px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .preview-btn.active {
-      background: var(--primary-navy);
-      color: #fff;
-      border-color: var(--primary-navy);
     }
 
     /* 4. 우측 활동 선택 패널 */
@@ -665,15 +626,14 @@
     <!-- 좌우 2단 레이아웃 -->
     <div class="content-layout">
 
-      <!-- 좌측: PLAYER CARD (성별/병역에 따른 캐릭터 이미지 출력) -->
+      <!-- 좌측: PLAYER CARD (이전 페이지 프로필 연동 전용) -->
       <aside class="player-card">
         <div class="player-card-top">
           <span>✦ PLAYER CARD</span>
-          <span class="live-badge"><span class="live-dot"></span>실시간 미리보기</span>
+          <span class="live-badge"><span class="live-dot"></span>프로필 연동됨</span>
         </div>
 
         <div class="character-frame">
-          <!-- 이미지 경로: 같은 폴더 또는 assets 폴더에 erica-female.jpg, erica-male.jpg, erica-served.jpg 배치 -->
           <img id="characterImg" src="erica-male.jpg" alt="플레이어 캐릭터">
           <div class="corner tl"></div>
           <div class="corner tr"></div>
@@ -696,17 +656,7 @@
           </div>
           <div class="player-spec-row">
             <span class="spec-label">👤 나이 · 성별</span>
-            <span class="spec-value" id="cardAgeGender">남성 (미필)</span>
-          </div>
-        </div>
-
-        <!-- 테스트용 캐릭터 확인 버튼 (프로필 연동 전에도 이미지 전환 확인 가능) -->
-        <div class="preview-switcher">
-          <span>캐릭터 확인</span>
-          <div class="preview-btns">
-            <button type="button" class="preview-btn" data-type="female" onclick="setCharacterPreview('female')">여성</button>
-            <button type="button" class="preview-btn active" data-type="male" onclick="setCharacterPreview('male')">미필</button>
-            <button type="button" class="preview-btn" data-type="served" onclick="setCharacterPreview('served')">군필</button>
+            <span class="spec-value" id="cardAgeGender">—</span>
           </div>
         </div>
       </aside>
@@ -904,7 +854,7 @@
   </div>
 
   <script>
-    // 캐릭터 이미지 경로 설정 (폴더 위치가 다를 경우 여기 파일명만 수정하세요)
+    // 캐릭터 이미지 경로 설정
     const CHARACTER_IMAGES = {
       female: 'erica-female.jpg',
       male: 'erica-male.jpg',
@@ -972,19 +922,8 @@
       ]
     };
 
-    // 캐릭터 이미지 전환 함수
-    function setCharacterPreview(type) {
-      const imgEl = document.getElementById('characterImg');
-      imgEl.src = CHARACTER_IMAGES[type] || CHARACTER_IMAGES.male;
-
-      document.querySelectorAll('.preview-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.type === type);
-      });
-    }
-
-    // 이전 페이지(프로필 입력)에서 저장한 데이터 불러와서 PLAYER CARD 채우기
+    // 이전 페이지(프로필 입력)에서 저장한 데이터 불러와서 PLAYER CARD에 고정 표시
     function loadPlayerProfile() {
-      // 팀원이 사용할 수 있는 여러 localStorage 키 이름에 대응
       const rawProfile =
         localStorage.getItem('playerProfile') ||
         localStorage.getItem('profileData') ||
@@ -994,6 +933,7 @@
 
       try {
         const profile = JSON.parse(rawProfile);
+        const imgEl = document.getElementById('characterImg');
 
         if (profile.nickname) {
           document.getElementById('cardNickname').textContent = profile.nickname;
@@ -1010,14 +950,14 @@
         const ageText = profile.age ? `${profile.age}세 · ` : '';
 
         if (gender === '여성' || gender === 'female') {
-          setCharacterPreview('female');
+          imgEl.src = CHARACTER_IMAGES.female;
           document.getElementById('cardAgeGender').textContent = `${ageText}여성`;
         } else {
           if (military === '군필' || military === 'served') {
-            setCharacterPreview('served');
+            imgEl.src = CHARACTER_IMAGES.served;
             document.getElementById('cardAgeGender').textContent = `${ageText}남성 (군필)`;
           } else {
-            setCharacterPreview('male');
+            imgEl.src = CHARACTER_IMAGES.male;
             document.getElementById('cardAgeGender').textContent = `${ageText}남성 (미필)`;
           }
         }
