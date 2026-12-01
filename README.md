@@ -49,12 +49,67 @@
 개발자 
 
 이병규-Bangbang-99 
-/백세영-squaresquarep-sketch
-/이윤아-summer77-afk
-/한승희-han6793-lgtm
-/임현수-a01048901229-dev
+
+백세영-squaresquarep-sketch
+
+이윤아-summer77-afk
+
+한승희-han6793-lgtm
+
+임현수-a01048901229-dev
 
 ==========================================================================
 
-commit 기록
+commit 기록 및 요약
+<이미지>
 
+ 
+1~4 : 테스트 브랜치 생성 및 커밋 연습 (Bangbang-99 / squaresquarep-sketch / a01048901229-dev)
+
+5~10 : 메인 페이지용 브랜치 생성 및 커밋 (Bangbang-99)
+
+11~15 : 선택 페이지용 브랜치 생성 및 커밋 (squaresquarep-sketch / han6793-lgtm)
+
+16~19 : 결과 페이지용 브랜치 생성 및 커밋 (summer77-afk)
+
+20~21 : 선택 페이지 디자인 수정 커밋 (squaresquarep-sketch)
+
+22~23 : 결과 저장용 브랜치 생성 및 커밋 (a01048901229-dev)
+
+24 : 결과 페이지 디자인 수정 커밋 (summer77-afk)
+
+25~30 : 결과 저장 수정 커밋 (a01048901229-dev)
+
+31 : 최종파일 커밋 (Bangbang-99)
+
+32~40 : README파일 생성 및 수정 커밋 (squaresquarep-sketch)
+
+==========================================================================
+
+Issues 및 PR
+
+단독/직접 브랜치 작업 위주로 진행하여 별도의 Issue/PR은 생성하지 않았으며, 브랜치 병합 및 커밋 단위로 버전을 관리함
+
+
+
+
+
+==========================================================================
+
+참고 자료
+
+프로젝트 공유 문서 : https://docs.google.com/document/d/1e42E2yWQJiR-dZHthsWmFDBefgrn6YU5xWUHDA4aNcg/edit?tab=t.0
+
+프로토타입 1 (by Manus) : https://parallelu-hrphuqmb.manus.space/ 
+
+프로토타입 2 (by CODEX) : https://parallel-u-campus-lab.adaptablepoppy2.chatgpt.site
+
+그 외 초기 화면 구상안 (초기화면 프로토타입)은 프로젝트 공유 문서 "프로토타입>아이디어" 문서 확인
+
+==========================================================================
+
+깃허브 및 사이트 링크
+
+깃허브 : https://github.com/opensouce-erica-IIQT/univ-simulation/tree/main
+
+사이트 : 
