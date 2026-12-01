@@ -60,15 +60,20 @@ Repo
 
 개발자 
 -
-이병규-Bangbang-99 
+이병규-Bangbang-99 (<img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/b8834cd1-ee14-4c40-92cb-17afe802fa33" />
+)
 
-백세영-squaresquarep-sketch
+백세영-squaresquarep-sketch (<img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/d1e9d05a-1b58-4fd9-9fea-78c75090bf8a" />
+)
 
-이윤아-summer77-afk
+이윤아-summer77-afk (<img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/bd34dead-66a7-4221-9f4b-ce509c86eb4f" />
+)
 
-한승희-han6793-lgtm
+한승희-han6793-lgtm (<img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/d872f825-5508-47b1-b42b-30c43bca4bbf" />
+)
 
-임현수-a01048901229-dev
+임현수-a01048901229-dev (<img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/353b20da-26fd-4201-8550-67579f5194e4" />
+)
 
 
 
@@ -76,34 +81,36 @@ commit 기록 및 요약
 -
 
 
-<img width="1086" height="1126" alt="image" src="https://github.com/user-attachments/assets/4a9d3cc6-d5cf-40f0-95d2-f05e59c7f5e2" />
+<img width="1006" height="1128" alt="image" src="https://github.com/user-attachments/assets/706f3366-087f-460c-8873-9817045f1958" />
+
 
  
-1~4 : 테스트 브랜치 생성 및 커밋 연습 (Bangbang-99 / squaresquarep-sketch / a01048901229-dev)
+1~4 : 테스트 브랜치 생성 및 커밋 연습 (Bangbang-99 <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/b8834cd1-ee14-4c40-92cb-17afe802fa33" /> / squaresquarep-sketch <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/d1e9d05a-1b58-4fd9-9fea-78c75090bf8a" /> / a01048901229-dev <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/353b20da-26fd-4201-8550-67579f5194e4" />)
 
-5~10 : 메인 페이지용 브랜치 생성 및 커밋 (Bangbang-99)
+5~10 : 메인 페이지용 브랜치 생성 및 커밋 (Bangbang-99 <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/b8834cd1-ee14-4c40-92cb-17afe802fa33" />)
 
-11~15 : 선택 페이지용 브랜치 생성 및 커밋 (squaresquarep-sketch / han6793-lgtm)
+11~15 : 선택 페이지용 브랜치 생성 및 커밋 (squaresquarep-sketch <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/d1e9d05a-1b58-4fd9-9fea-78c75090bf8a" /> / han6793-lgtm <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/d872f825-5508-47b1-b42b-30c43bca4bbf" />)
 
-16~19 : 결과 페이지용 브랜치 생성 및 커밋 (summer77-afk)
+16~19 : 결과 페이지용 브랜치 생성 및 커밋 (summer77-afk <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/bd34dead-66a7-4221-9f4b-ce509c86eb4f" />
+)
 
-20~21 : 선택 페이지 디자인 수정 커밋 (squaresquarep-sketch)
+20~21 : 선택 페이지 디자인 수정 커밋 (squaresquarep-sketch <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/d1e9d05a-1b58-4fd9-9fea-78c75090bf8a" />)
 
-22~23 : 결과 저장용 브랜치 생성 및 커밋 (a01048901229-dev)
+22~23 : 결과 저장용 브랜치 생성 및 커밋 ( a01048901229-dev <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/353b20da-26fd-4201-8550-67579f5194e4" />)
 
-24 : 결과 페이지 디자인 수정 커밋 (summer77-afk)
+24 : 결과 페이지 디자인 수정 커밋 (summer77-afk <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/bd34dead-66a7-4221-9f4b-ce509c86eb4f" />)
 
-25~30 : 결과 저장 수정 커밋 (a01048901229-dev)
+25~30 : 결과 저장 수정 커밋 ( a01048901229-dev <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/353b20da-26fd-4201-8550-67579f5194e4" />)
 
-31 : 최종파일 커밋 (Bangbang-99)
+31 : 최종파일 커밋 (Bangbang-99 <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/b8834cd1-ee14-4c40-92cb-17afe802fa33" />)
 
-38: Issue 1 없애기 위해 파일 이름 변경 커밋 (squaresquarep-sketch)
+38: Issue 1 없애기 위해 파일 이름 변경 커밋 (squaresquarep-sketch <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/d1e9d05a-1b58-4fd9-9fea-78c75090bf8a" />)
 
-32~40 : README파일 생성 및 수정 커밋 (squaresquarep-sketch)
+32~40 : README파일 생성 및 수정 커밋 (squaresquarep-sketch <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/d1e9d05a-1b58-4fd9-9fea-78c75090bf8a" />)
 
-41~47 : main 브랜치 정리로 다른 파일들 이동 커밋 (squaresquarep-sketch)
+41~47 : main 브랜치 정리로 다른 파일들 이동 커밋 (squaresquarep-sketch <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/d1e9d05a-1b58-4fd9-9fea-78c75090bf8a" />)
 
-48~49 : README파일 생성 및 수정 커밋 (squaresquarep-sketch)
+48~50 : README파일 생성 및 수정 커밋 (squaresquarep-sketch <img width="18" height="18" alt="image" src="https://github.com/user-attachments/assets/d1e9d05a-1b58-4fd9-9fea-78c75090bf8a" />)
 
 Issues 및 PR
 -
